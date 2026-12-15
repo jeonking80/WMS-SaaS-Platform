@@ -47,7 +47,7 @@ export function OpeningImport({ c }: { c: Context }) {
     [extracted, setExtracted] = useState(""),
     [reason, setReason] = useState(""),
     [csv, setCsv] = useState(""),
-    [filename, setFilename] = useState(""),
+    [, setFilename] = useState(""),
     [preview, setPreview] = useState<Preview | null>(null),
     [records, setRecords] = useState<RecordRow[]>([]),
     [busy, setBusy] = useState(false),

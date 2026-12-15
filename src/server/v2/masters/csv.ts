@@ -60,6 +60,7 @@ export function parseCsv(source: string, rowErrors = false): Record<string, stri
 }
 export function safeCsvCell(value: unknown): string {
   let text = value == null ? "" : String(value);
+  // oxlint-disable-next-line no-control-regex -- intentional CSV formula injection sanitization
   if (/^[\s\u0000-\u001f]*[=+\-@]/.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
   return '"' + text.replaceAll('"', '""') + '"';
 }

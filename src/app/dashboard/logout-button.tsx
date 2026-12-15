@@ -34,8 +34,18 @@ export default function LogoutButton() {
 
   return (
     <div>
-      <button onClick={logout} disabled={pending} className="rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-50 disabled:opacity-60">{pending ? "로그아웃 중…" : "로그아웃"}</button>
-      {error && <p role="alert" className="mt-2 max-w-xs text-sm text-red-700">{error}</p>}
+      <button
+        onClick={logout}
+        disabled={pending}
+        className="rounded-lg border border-slate-300 px-4 py-2 font-semibold hover:bg-slate-50 disabled:opacity-60"
+      >
+        {pending ? "로그아웃 중…" : "로그아웃"}
+      </button>
+      {error && (
+        <p role="alert" className="mt-2 max-w-xs text-sm text-red-700">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

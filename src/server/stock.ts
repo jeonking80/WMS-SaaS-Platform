@@ -15,7 +15,12 @@ export function stockFilters(params: URLSearchParams) {
 }
 
 export function listStock(tenantId: string, filters: { location_id?: string; item_id?: string } = {}) {
-  return withTenant(tenantId, async client => (await client.query(`
+  return withTenant(
+    tenantId,
+    async (client) =>
+      (
+        await client.query(
+          `
     SELECT b.warehouse_id, w.name AS warehouse_name, b.location_id, l.code AS location_code,
            b.item_id, i.code AS item_code, i.name AS item_name, b.quantity::text
       FROM stock_balances b
@@ -25,11 +30,19 @@ export function listStock(tenantId: string, filters: { location_id?: string; ite
      WHERE ($1::uuid IS NULL OR b.location_id=$1)
        AND ($2::uuid IS NULL OR b.item_id=$2)
      ORDER BY w.code,l.code,i.code,b.item_id LIMIT 1000
-  `, [filters.location_id ?? null, filters.item_id ?? null])).rows);
+  `,
+          [filters.location_id ?? null, filters.item_id ?? null],
+        )
+      ).rows,
+  );
 }
 
 export function listLedger(tenantId: string) {
-  return withTenant(tenantId, async client => (await client.query(`
+  return withTenant(
+    tenantId,
+    async (client) =>
+      (
+        await client.query(`
     SELECT s.id, s.document_id, w.name AS warehouse_name, l.code AS location_code,
            i.code AS item_code, i.name AS item_name, s.quantity_delta::text, s.created_at
       FROM stock_ledger s
@@ -37,11 +50,13 @@ export function listLedger(tenantId: string) {
       JOIN locations l ON (l.tenant_id,l.id)=(s.tenant_id,s.location_id)
       JOIN items i ON (i.tenant_id,i.id)=(s.tenant_id,s.item_id)
      ORDER BY s.created_at DESC,s.id DESC LIMIT 1000
-  `)).rows);
+  `)
+      ).rows,
+  );
 }
 
 export function reconcileStock(tenantId: string) {
-  return withTenant(tenantId, async client => {
+  return withTenant(tenantId, async (client) => {
     // One statement means one MVCC snapshot, including while another inbound commits.
     const result = await client.query(`
       WITH ledger AS (

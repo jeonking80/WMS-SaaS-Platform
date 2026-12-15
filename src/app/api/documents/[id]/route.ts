@@ -11,7 +11,9 @@ async function handleGET(request: Request, context: Context) {
     const history = new URL(request.url).searchParams.get("view") === "history";
     if (!history) requireRole(identity, ["admin", "worker"]);
     return json({ document: await getDocument(identity.tenant.id, (await context.params).id, history) });
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 async function handlePATCH(request: Request, context: Context) {
   try {
@@ -19,8 +21,17 @@ async function handlePATCH(request: Request, context: Context) {
     requireRole(identity, ["admin", "worker"]);
     requireMutationOrigin(request);
     const body = await readBody(request);
-    return json({ document: await updateDocument(identity.tenant.id, (await context.params).id, documentVersion(body.version), parseDocument(body)) });
-  } catch (error) { return apiError(error); }
+    return json({
+      document: await updateDocument(
+        identity.tenant.id,
+        (await context.params).id,
+        documentVersion(body.version),
+        parseDocument(body),
+      ),
+    });
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const GET = withRequestLog("documents.read", handleGET, true);

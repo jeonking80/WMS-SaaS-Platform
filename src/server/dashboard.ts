@@ -6,19 +6,42 @@ import { withTenant } from "./db/tenant";
 export type Dashboard = {
   timezone: "Asia/Seoul";
   as_of: string;
-  metrics: { stocked_items: number; today_inbound: number; today_outbound: number; today_reversals: number; pending_outbound: number; low_stock_items: number };
+  metrics: {
+    stocked_items: number;
+    today_inbound: number;
+    today_outbound: number;
+    today_reversals: number;
+    pending_outbound: number;
+    low_stock_items: number;
+  };
   daily: { date: string; inbound: number; outbound: number; reversals: number }[];
   low_stock: { id: string; code: string; name: string; min_stock: string; quantity: string }[];
   setup: { items: number; warehouses: number; locations: number; destinations: number };
-  pending: { id: string; document_number: string; kind: string; recipient_name: string | null; warehouse_name: string; created_at: string }[];
-  recent: { id: string; document_number: string; kind: string; status: string; posted_at: string | null; reversed_at: string | null; reversal_of_id: string | null }[];
+  pending: {
+    id: string;
+    document_number: string;
+    kind: string;
+    recipient_name: string | null;
+    warehouse_name: string;
+    created_at: string;
+  }[];
+  recent: {
+    id: string;
+    document_number: string;
+    kind: string;
+    status: string;
+    posted_at: string | null;
+    reversed_at: string | null;
+    reversal_of_id: string | null;
+  }[];
 };
 
 /** A single statement gives every aggregate the same PostgreSQL snapshot. */
 export async function getDashboard(tenantId: string, now = new Date(), includePending = false): Promise<Dashboard> {
   const asOf = now.toISOString();
-  return withTenant(tenantId, async client => {
-    const result = await client.query<{ dashboard: Dashboard }>(`
+  return withTenant(tenantId, async (client) => {
+    const result = await client.query<{ dashboard: Dashboard }>(
+      `
       WITH clock AS (SELECT ($1::timestamptz AT TIME ZONE 'Asia/Seoul')::date AS today),
       balances AS (SELECT item_id, sum(quantity) AS quantity FROM stock_balances GROUP BY item_id),
       shortages AS (
@@ -52,7 +75,9 @@ export async function getDashboard(tenantId: string, now = new Date(), includePe
         'low_stock',COALESCE((SELECT jsonb_agg(to_jsonb(s) ORDER BY s.code,s.id) FROM (SELECT * FROM shortages ORDER BY code,id LIMIT 20) s),'[]'::jsonb),
         'recent',COALESCE((SELECT jsonb_agg(to_jsonb(r) ORDER BY COALESCE(r.reversed_at,r.posted_at) DESC,r.id DESC)
           FROM (SELECT id,${documentNumberSql("inventory_documents")} AS document_number,kind,status,posted_at,reversed_at,reversal_of_id FROM inventory_documents WHERE status IN ('POSTED','REVERSED') ORDER BY COALESCE(reversed_at,posted_at) DESC NULLS LAST,id DESC LIMIT 10) r),'[]'::jsonb)
-      ) AS dashboard`, [asOf, includePending]);
+      ) AS dashboard`,
+      [asOf, includePending],
+    );
     return { ...result.rows[0].dashboard, as_of: asOf };
   });
 }
@@ -61,5 +86,7 @@ export async function dashboardRequest(request: Request) {
   try {
     const identity = await requireIdentity(request.headers);
     return json(await getDashboard(identity.tenant.id, new Date(), identity.role !== "viewer"));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }

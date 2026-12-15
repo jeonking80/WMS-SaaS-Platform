@@ -5,8 +5,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Context = { params: Promise<{ id: string }> };
-async function handleGET(request: Request, context: Context) { return masterDetail(request, context, "items"); }
-async function handlePATCH(request: Request, context: Context) { return masterDetail(request, context, "items"); }
+async function handleGET(request: Request, context: Context) {
+  return masterDetail(request, context, "items");
+}
+async function handlePATCH(request: Request, context: Context) {
+  return masterDetail(request, context, "items");
+}
 
 export const GET = withRequestLog("items.read", handleGET);
 

@@ -8,7 +8,9 @@ async function handleGET(request: Request) {
   try {
     const identity = await requireIdentity(request.headers);
     return json(await searchMaster(identity.tenant.id, "items", new URL(request.url).searchParams, true));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const GET = withRequestLog("item_options.list", handleGET);

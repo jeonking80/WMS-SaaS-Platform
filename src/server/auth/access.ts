@@ -1,4 +1,4 @@
-import{trackClusterOperation,ClusterUnavailableError}from'../../../deploy/cluster-request-lifecycle.mjs';
+import { trackClusterOperation, ClusterUnavailableError } from "../../../deploy/cluster-request-lifecycle.mjs";
 import { recordAuthenticatedUser, recordRequestIdentity, recordRequestResult } from "../request-log";
 import { getAuth } from "./config";
 import { getPool } from "../db/pool";
@@ -11,12 +11,22 @@ export type Identity = {
 };
 
 export class AccessError extends Error {
-  constructor(public readonly status: 401 | 403 | 404, public readonly code: string) {
+  constructor(
+    public readonly status: 401 | 403 | 404,
+    public readonly code: string,
+  ) {
     super(code);
   }
 }
 
-export function requireIdentity(headers:Headers):Promise<Identity>{return trackClusterOperation(()=>resolveIdentity(headers),()=>{throw new ClusterUnavailableError();});}
+export function requireIdentity(headers: Headers): Promise<Identity> {
+  return trackClusterOperation(
+    () => resolveIdentity(headers),
+    () => {
+      throw new ClusterUnavailableError();
+    },
+  );
+}
 
 async function resolveIdentity(headers: Headers): Promise<Identity> {
   const session = await getAuth().api.getSession({ headers });
@@ -24,7 +34,12 @@ async function resolveIdentity(headers: Headers): Promise<Identity> {
   recordAuthenticatedUser(session.user.id);
   // This narrow authentication query intentionally precedes business RLS context.
   // Neither a query parameter nor a request body supplies the tenant or role.
-  const result = await getPool().query<{ tenant_id: string; tenant_name: string; role: Role; idle_lock_minutes: number }>(
+  const result = await getPool().query<{
+    tenant_id: string;
+    tenant_name: string;
+    role: Role;
+    idle_lock_minutes: number;
+  }>(
     `SELECT m.tenant_id, t.name AS tenant_name, m.role, t.idle_lock_minutes
        FROM memberships m JOIN tenants t ON t.id = m.tenant_id
       WHERE m.user_id = $1 AND m.status = 'active' AND t.active = true`,
@@ -38,12 +53,14 @@ async function resolveIdentity(headers: Headers): Promise<Identity> {
   // The conditional update serializes concurrent requests and refuses sessions already past the limit.
   const sessionId = session.session?.id;
   if (!sessionId) throw new AccessError(401, "UNAUTHENTICATED");
-  const active = await getPool().query<{id:string}>(`UPDATE "session" SET last_protected_at=CURRENT_TIMESTAMP
+  const active = await getPool().query<{ id: string }>(
+    `UPDATE "session" SET last_protected_at=CURRENT_TIMESTAMP
     WHERE id=$1 AND "userId"=$2 AND "expiresAt">CURRENT_TIMESTAMP
       AND last_protected_at>CURRENT_TIMESTAMP-($3::integer*interval '1 minute') RETURNING id`,
-    [sessionId,session.user.id,membership.idle_lock_minutes ?? 15]);
+    [sessionId, session.user.id, membership.idle_lock_minutes ?? 15],
+  );
   if (!active.rows.length) {
-    await getPool().query('DELETE FROM "session" WHERE id=$1 AND "userId"=$2',[sessionId,session.user.id]);
+    await getPool().query('DELETE FROM "session" WHERE id=$1 AND "userId"=$2', [sessionId, session.user.id]);
     throw new AccessError(401, "UNAUTHENTICATED");
   }
   const identity: Identity = {

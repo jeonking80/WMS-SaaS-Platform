@@ -9,7 +9,9 @@ async function handleGET(request: Request) {
     const identity = await requireIdentity(request.headers);
     requireRole(identity, ["admin"]);
     return json(await pagedAuditLogs(identity.tenant.id, parseQuery(new URL(request.url).searchParams)));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const GET = withRequestLog("audit_logs.list", handleGET);

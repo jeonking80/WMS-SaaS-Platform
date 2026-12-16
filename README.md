@@ -4,8 +4,9 @@
 
 여러 회사가 한 서비스에서 각자의 창고를 운영하는 **멀티테넌트 창고관리시스템(WMS)** 입니다. 오퍼레이터가 한 화면에서 창고 상황을 보고, 위험을 먼저 발견하고, 처리 화면으로 바로 이동하는 **운영 관제**를 중심으로 만들었습니다.
 
+- **▶ 시연 영상 (2분 · 10개 챕터 · 자막 포함)**: **[브라우저 바로 재생](https://wms-saa-s-platform.vercel.app/portfolio/demo.html)** · [MP4 직접 재생](https://wms-saa-s-platform.vercel.app/portfolio/v2-demo.mp4) · [저장소 MP4](docs/assets/v2-portfolio-demo.mp4) · [GitHub Release](https://github.com/jeonking80/WMS-SaaS-Platform/releases/tag/v2.0-demo)
 - 공개 데모: <https://wms-saa-s-platform.vercel.app/dashboard/v2> (원클릭 체험 로그인 또는 [접속·운영 안내](docs/운영테스트-접속안내.md) 참고)
-- 포트폴리오: **[스크린샷 포함 PDF](public/portfolio/wms-lite-portfolio.pdf)** · [구성과 촬영 근거](docs/WMS-Lite-포트폴리오-초안.md)
+- 포트폴리오 PDF: **[사람인/제출용 2쪽 요약 PDF](public/portfolio/wms-lite-portfolio-2p.pdf)** · [상세 16쪽 PDF](public/portfolio/wms-lite-portfolio.pdf) · [구성과 촬영 근거](docs/WMS-Lite-포트폴리오-초안.md)
 - 사용자 매뉴얼: [전체 메뉴 매뉴얼](docs/WMS-현장운영-사용매뉴얼.md) · [현장 화면 요약 매뉴얼](docs/WMS-현장운영-사용매뉴얼-Claude.md)
 - 학습 자료: [docs/학습자료](docs/학습자료/README.md) — 물류 기초부터 설계 결정, 면접 예상 질문까지
 

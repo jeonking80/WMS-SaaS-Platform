@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WMS Lite v2 시연 영상 — 멀티테넌트 창고 운영 관제 SaaS</title>
+    <style>
+      :root {
+        --bg: #0b1424;
+        --panel: #111f36;
+        --border: rgba(148, 163, 184, 0.22);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #172a49 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        padding: 24px 16px 40px;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .title h1 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: -0.4px;
+      }
+      .title p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--text);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover {
+        background: #1a2d4d;
+        border-color: rgba(148, 163, 184, 0.45);
+      }
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .btn.primary:hover {
+        background: var(--accent-hover);
+      }
+      .player-card {
+        background: #050a14;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 74vh;
+        background: #000;
+      }
+      .chapters {
+        margin-top: 18px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 18px;
+      }
+      .chapters h2 {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: #cbd5e1;
+      }
+      .chapter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+        gap: 8px;
+      }
+      .chapter-btn {
+        text-align: left;
+        cursor: pointer;
+        padding: 9px 11px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: rgba(15, 29, 52, 0.7);
+        color: var(--text);
+        font: inherit;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .chapter-btn:hover {
+        border-color: #60a5fa;
+        background: rgba(37, 99, 235, 0.22);
+      }
+      .chapter-btn .num {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #60a5fa;
+        margin-right: 6px;
+      }
+      .chapter-btn .time {
+        float: right;
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .chapter-btn .name {
+        display: block;
+        margin-top: 3px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="title">
+          <h1>WMS Lite v2 — 멀티테넌트 창고 운영 관제 SaaS 시연 영상</h1>
+          <p>2분 00초 · 10개 챕터 · 1440×900 HD · 작성자 전우석 (자막 포함)</p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="/dashboard/v2">공개 데모 열기 ↗</a>
+          <a class="btn" href="/portfolio/wms-lite-portfolio-2p.pdf" target="_blank" rel="noopener">2쪽 요약 PDF</a>
+          <a class="btn" href="/portfolio/v2-demo.mp4" download="wms-lite-v2-demo.mp4">MP4 다운로드</a>
+          <a class="btn" href="https://github.com/jeonking80/WMS-SaaS-Platform" target="_blank" rel="noopener"
+            >GitHub ↗</a
+          >
+        </div>
+      </header>
+
+      <div class="player-card">
+        <video id="demoVideo" controls autoplay muted playsinline preload="auto" poster="/portfolio/demo-poster.png">
+          <source src="/portfolio/v2-demo.mp4" type="video/mp4" />
+          브라우저가 HTML5 비디오를 지원하지 않습니다.
+          <a href="/portfolio/v2-demo.mp4">MP4 파일 직접 열기</a>
+        </video>
+      </div>
+
+      <section class="chapters" aria-label="챕터 바로가기">
+        <h2>챕터 바로가기 (클릭하면 해당 구간으로 즉시 이동합니다)</h2>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+    </div>
+
+    <script>
+      const chapters = [
+        { num: "01", sec: 0, label: "랜딩 · 원클릭 체험 로그인" },
+        { num: "02", sec: 10, label: "운영 관제 · AI 도우미 조회" },
+        { num: "03", sec: 22, label: "처리량 · 품절 예측 · 배치도" },
+        { num: "04", sec: 33, label: "입고 검수 → 적치 (Q→S·A)" },
+        { num: "05", sec: 51, label: "출고 예약→피킹→포장→출하" },
+        { num: "06", sec: 76, label: "과납 보류 · 자기 승인 차단" },
+        { num: "07", sec: 81, label: "블라인드 위치 실사 · 잠금" },
+        { num: "08", sec: 86, label: "7지표 재고 대사 · 불변 원장" },
+        { num: "09", sec: 96, label: "기준정보·연계·교대·권한" },
+        { num: "10", sec: 114, label: "PostgreSQL RLS 회사 격리" },
+      ];
+      const video = document.getElementById("demoVideo");
+      const grid = document.getElementById("chapterGrid");
+      const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+      for (const ch of chapters) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chapter-btn";
+        btn.innerHTML = `<span class="num">${ch.num}</span><span class="time">${fmt(ch.sec)}</span><span class="name">${ch.label}</span>`;
+        btn.addEventListener("click", () => {
+          video.currentTime = ch.sec;
+          video.play().catch(() => {});
+        });
+        grid.appendChild(btn);
+      }
+    </script>
+  </body>
+</html>

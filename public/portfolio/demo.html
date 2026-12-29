@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WMS Lite v2 시연 영상 — 멀티테넌트 창고 운영 관제 SaaS</title>
+    <title>WMS Lite 시연 영상 — 장부와 실물이 맞는 창고</title>
     <style>
       :root {
         --bg: #0b1424;
@@ -148,8 +148,8 @@
     <div class="wrap">
       <header>
         <div class="title">
-          <h1>WMS Lite v2 — 멀티테넌트 창고 운영 관제 SaaS 시연 영상</h1>
-          <p>2분 00초 · 10개 챕터 · 1440×900 HD · 작성자 전우석 (자막 포함)</p>
+          <h1>WMS Lite 시연 영상 — 장부와 실물이 맞는 창고</h1>
+          <p>2분 57초 · 1920×1080 · 한국어 해설(AI 음성)과 자막 · 가상 데이터 · 작성자 전우석</p>
         </div>
         <div class="actions">
           <a class="btn primary" href="/dashboard/v2">공개 데모 열기 ↗</a>
@@ -162,7 +162,7 @@
       </header>
 
       <div class="player-card">
-        <video id="demoVideo" controls autoplay muted playsinline preload="auto" poster="/portfolio/demo-poster.png">
+        <video id="demoVideo" controls playsinline preload="metadata" poster="/portfolio/demo-poster.png">
           <source src="/portfolio/v2-demo.mp4" type="video/mp4" />
           브라우저가 HTML5 비디오를 지원하지 않습니다.
           <a href="/portfolio/v2-demo.mp4">MP4 파일 직접 열기</a>
@@ -177,16 +177,17 @@
 
     <script>
       const chapters = [
-        { num: "01", sec: 0, label: "랜딩 · 원클릭 체험 로그인" },
-        { num: "02", sec: 10, label: "운영 관제 · AI 도우미 조회" },
-        { num: "03", sec: 22, label: "처리량 · 품절 예측 · 배치도" },
-        { num: "04", sec: 33, label: "입고 검수 → 적치 (Q→S·A)" },
-        { num: "05", sec: 51, label: "출고 예약→피킹→포장→출하" },
-        { num: "06", sec: 76, label: "과납 보류 · 자기 승인 차단" },
-        { num: "07", sec: 81, label: "블라인드 위치 실사 · 잠금" },
-        { num: "08", sec: 86, label: "7지표 재고 대사 · 불변 원장" },
-        { num: "09", sec: 96, label: "기준정보·연계·교대·권한" },
-        { num: "10", sec: 114, label: "PostgreSQL RLS 회사 격리" },
+        { num: "01", sec: 0, label: "질문 · 창고의 불편" },
+        { num: "02", sec: 27, label: "WMS Lite 소개" },
+        { num: "03", sec: 41, label: "입고 · 확인한 만큼만 반영" },
+        { num: "04", sec: 64, label: "초과 입고 보류 · 승인 분리" },
+        { num: "05", sec: 73, label: "출고 · 재고 예약" },
+        { num: "06", sec: 81, label: "잘못 찍은 상품 차단" },
+        { num: "07", sec: 86, label: "응답이 끊겨도 한 번만 반영" },
+        { num: "08", sec: 101, label: "추적 · 고칠 수 없는 기록" },
+        { num: "09", sec: 130, label: "관제 · 급한 일부터 알림" },
+        { num: "10", sec: 152, label: "회사별 격리" },
+        { num: "11", sec: 160, label: "전체 구조 · 시험 결과" },
       ];
       const video = document.getElementById("demoVideo");
       const grid = document.getElementById("chapterGrid");

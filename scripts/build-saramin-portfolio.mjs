@@ -453,7 +453,7 @@ const html = `<!doctype html>
         </div>
       </div>
       <div class="cta-bar">
-        <a class="cta video" href="${DEMO_PLAYER_URL}">▶ 2분 시연 영상 바로 재생 <small>(클릭 시 즉시 재생)</small></a>
+        <a class="cta video" href="${DEMO_PLAYER_URL}">▶ 3분 시연 영상 바로 재생 <small>(클릭 시 즉시 재생)</small></a>
         <a class="cta" href="${LIVE_DEMO_URL}">🌐 공개 데모 체험 ↗</a>
         <a class="cta" href="${GITHUB_URL}">💻 GitHub 저장소 ↗</a>
       </div>
@@ -478,16 +478,16 @@ const html = `<!doctype html>
       </div>
     </div>
 
-    <h2>운영 관제 화면 및 2분 시연 하이라이트 <span class="badge">실제 로컬 API · PostgreSQL 촬영</span></h2>
-    <a class="shot-link" href="${DEMO_PLAYER_URL}" title="2분 시연 영상 바로 재생">
+    <h2>운영 관제 화면 및 3분 시연 하이라이트 <span class="badge">실제 로컬 API · PostgreSQL 촬영</span></h2>
+    <a class="shot-link" href="${DEMO_PLAYER_URL}" title="3분 시연 영상 바로 재생">
       <div class="shot-frame hero-shot">
         <img src="${imgControl}" alt="WMS Lite 운영 관제 화면" />
-        <span class="play-pill">▶ 클릭하여 2분 시연 영상 바로 재생</span>
+        <span class="play-pill">▶ 클릭하여 3분 시연 영상 바로 재생</span>
       </div>
     </a>
     <div class="shot-caption">
       <span>KPI 8개 · 조치 필요 목록 · 시간대별 처리량 · 28일 출하 기반 품절 예측 · 창고 배치도 · 읽기 전용 AI 운영 도우미</span>
-      <a href="${DEMO_PLAYER_URL}">▶ 10개 챕터 전체 시연 영상 재생하기 ↗</a>
+      <a href="${DEMO_PLAYER_URL}">▶ 해설·자막이 있는 전체 시연 영상 재생하기 ↗</a>
     </div>
 
     <h2>현장 물류 문제와 시스템 해결 방식 <span class="badge">도메인 통제 중심</span></h2>
@@ -544,7 +544,7 @@ const html = `<!doctype html>
   <section class="page" data-page="2">
     <div class="page-header-2">
       <h1>핵심 엔지니어링 설계 · 본인 의사결정 · 검증 및 트레이드오프</h1>
-      <a href="${DEMO_PLAYER_URL}">▶ 2분 시연 영상 재생 ↗</a>
+      <a href="${DEMO_PLAYER_URL}">▶ 3분 시연 영상 재생 ↗</a>
     </div>
 
     <h2>1. 핵심 아키텍처 설계 포인트 <span class="badge">코드·DB 수준 통제</span></h2>
@@ -616,8 +616,8 @@ const html = `<!doctype html>
 
     <div class="video-banner">
       <div>
-        <strong>▶ WMS Lite v2 전체 시연 영상 (2분 · 10개 챕터 · 자막 포함)</strong>
-        <span>랜딩·원클릭 체험 로그인 → 관제·AI·품절 예측 → 입고 검수·적치 → 출고 예약·피킹·포장·출하 → 자기 승인 차단 → 원장 → RLS 격리</span>
+        <strong>▶ WMS Lite v2 전체 시연 영상 (3분 · AI 해설 · 자막 포함)</strong>
+        <span>입고 스캔·검수·적치 → 초과분 보류·자기 승인 차단 → 출고 예약·오스캔 차단·응답 유실 복구 → 불변 원장 → 운영 관제 → 회사별 격리</span>
       </div>
       <div class="video-links">
         <a href="${DEMO_PLAYER_URL}">▶ 영상 바로 재생 ↗</a>

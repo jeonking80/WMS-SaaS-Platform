@@ -9,8 +9,8 @@ async function login(page: Page, email: string) {
   // All browser tests share localhost. Honor the real authentication limiter
   // instead of disabling it or assigning artificial client IP addresses.
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const responsePromise = page.waitForResponse((response) =>
-      response.url().endsWith("/api/auth/sign-in/email") && response.request().method() === "POST",
+    const responsePromise = page.waitForResponse(
+      (response) => response.url().endsWith("/api/auth/sign-in/email") && response.request().method() === "POST",
     );
     await page.getByRole("button", { name: "로그인", exact: true }).click();
     const response = await responsePromise;
@@ -52,7 +52,9 @@ for (const account of [
     const response = await page.request.get("/api/me");
     expect(response.status()).toBe(200);
     expect(await response.json()).toMatchObject({
-      user: { email: account.email }, tenant: { name: "데모 고객사 A" }, role: account.role,
+      user: { email: account.email },
+      tenant: { name: "데모 고객사 A" },
+      role: account.role,
     });
     await page.getByRole("button", { name: "로그아웃", exact: true }).click();
     await expect(page).toHaveURL(/\/login$/);
@@ -82,7 +84,10 @@ test("같은 브라우저에서 A 로그아웃 후 B 로그인 시 회사 컨텍
 test("메뉴 이동 중 세션이 끝나면 권한 없음 대신 로그인 화면으로 보낸다", async ({ page }) => {
   await login(page, "admin.a@example.test");
   // Simulate an idle-lock expiry: the server session disappears while the shared layout stays mounted.
-  const signOut = await page.request.post("/api/auth/sign-out", { headers: { origin: new URL(page.url()).origin }, data: {} });
+  const signOut = await page.request.post("/api/auth/sign-out", {
+    headers: { origin: new URL(page.url()).origin },
+    data: {},
+  });
   expect(signOut.status()).toBe(200);
   await page.getByRole("link", { name: /기존 전표/ }).click();
   await expect(page).toHaveURL(/\/login$/);

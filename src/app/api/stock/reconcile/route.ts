@@ -8,7 +8,9 @@ async function handleGET(request: Request) {
   try {
     const identity = await requireIdentity(request.headers);
     return json(await reconcileStock(identity.tenant.id));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const GET = withRequestLog("stock.reconcile", handleGET);

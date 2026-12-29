@@ -15,7 +15,9 @@ async function handlePOST(request: Request, context: { params: Promise<{ id: str
     const key = idempotencyKey(request.headers.get("idempotency-key"));
     const body = await readBody(request);
     return json(await postDocument(identity, (await context.params).id, documentVersion(body.version), key));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const POST = withRequestLog("documents.post", handlePOST, true);

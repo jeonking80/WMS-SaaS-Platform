@@ -10,8 +10,12 @@ async function handlePOST(request: Request, context: { params: Promise<{ id: str
     requireRole(identity, ["admin", "worker"]);
     requireMutationOrigin(request);
     const body = await readBody(request);
-    return json({ document: await updateDocument(identity.tenant.id, (await context.params).id, documentVersion(body.version)) });
-  } catch (error) { return apiError(error); }
+    return json({
+      document: await updateDocument(identity.tenant.id, (await context.params).id, documentVersion(body.version)),
+    });
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const POST = withRequestLog("documents.cancel", handlePOST, true);

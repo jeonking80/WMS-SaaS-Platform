@@ -4,7 +4,9 @@ test("초기 화면은 프로젝트와 현재 개발 상태를 명시한다", as
   await page.goto("/");
 
   await expect(page.getByRole("link", { name: "WMS Lite", exact: true })).toHaveAttribute("href", "/");
-  await expect(page.getByRole("heading", { level: 1, name: "매일의 창고 업무, 명확한 재고의 흐름.", exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "매일의 창고 업무, 명확한 재고의 흐름.", exact: true }),
+  ).toBeVisible();
   await expect(page.getByTestId("development-status")).toContainText("입출고·이동 전표, 재고 조회와 확정 이력");
 });
 

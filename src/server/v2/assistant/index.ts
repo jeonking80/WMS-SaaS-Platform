@@ -6,8 +6,10 @@ import { listMasters } from "../masters/service";
 import { getWorkflowSnapshot } from "../workflow";
 import { getWarehouseInsights, type WarehouseInsights } from "../insights";
 import { assistantToolNames, assistantTools, runAssistantTool, type AssistantData, type MasterRow } from "./tools";
+import { checkAssistantRateLimit } from "./rate-limit";
 
 export const ASSISTANT_MODEL = "claude-opus-5-5";
+export const ASSISTANT_MAX_TOKENS = 2048;
 const MAX_ROUNDS = 6,
   MAX_HISTORY = 6,
   MAX_QUESTION = 1000;
@@ -80,6 +82,7 @@ export async function askAssistant(
   const text = question.trim();
   if (!text || text.length > MAX_QUESTION) throw new DomainError(400, "INVALID_INPUT");
   if (!client && !process.env.ANTHROPIC_API_KEY) throw new DomainError(503, "ASSISTANT_UNCONFIGURED");
+  checkAssistantRateLimit(identity.tenant.id, identity.user.id);
   return runAssistantLoop(
     identity.tenant.name,
     await loadAssistantData(identity, warehouseId),
@@ -111,7 +114,7 @@ export async function runAssistantLoop(
     try {
       response = await anthropic.beta.messages.create({
         model: ASSISTANT_MODEL,
-        max_tokens: 16000,
+        max_tokens: ASSISTANT_MAX_TOKENS,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
         output_config: { effort: "low" },

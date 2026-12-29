@@ -10,7 +10,7 @@ function createAuth() {
   }
   if (!baseURL) throw new Error("BETTER_AUTH_URL is required.");
   const url = new URL(baseURL);
-  if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) {
     throw new Error("BETTER_AUTH_URL must be an HTTP(S) URL without credentials.");
   }
   const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
@@ -38,5 +38,5 @@ let auth: ReturnType<typeof createAuth> | undefined;
 
 // Defer environment and DB access until a request, including during builds.
 export function getAuth() {
-  return auth ??= createAuth();
+  return (auth ??= createAuth());
 }

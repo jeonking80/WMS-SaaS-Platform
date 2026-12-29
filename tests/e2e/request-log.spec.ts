@@ -15,37 +15,57 @@ function correlation(response: APIResponse, supplied: string) {
 test("every business API method correlates anonymous denials with an independent server ID", async ({ request }) => {
   const id = randomUUID();
   const routes: [string, string][] = [
-    ["GET", "/api/me"], ["GET", "/api/dashboard"], ["GET", "/api/lookups"],
-    ["GET", "/api/item-options"], ["GET", "/api/stock"], ["GET", "/api/stock/reconcile"],
-    ["GET", "/api/stock-ledger"], ["GET", "/api/audit-logs"],
-    ...["items", "warehouses", "locations", "delivery-destinations", "documents"].flatMap((resource): [string, string][] => [
-      ["GET", `/api/${resource}`], ["POST", `/api/${resource}`],
-      ["GET", `/api/${resource}/${id}`], ["PATCH", `/api/${resource}/${id}`],
-    ]),
+    ["GET", "/api/me"],
+    ["GET", "/api/dashboard"],
+    ["GET", "/api/lookups"],
+    ["GET", "/api/item-options"],
+    ["GET", "/api/stock"],
+    ["GET", "/api/stock/reconcile"],
+    ["GET", "/api/stock-ledger"],
+    ["GET", "/api/audit-logs"],
+    ...["items", "warehouses", "locations", "delivery-destinations", "documents"].flatMap(
+      (resource): [string, string][] => [
+        ["GET", `/api/${resource}`],
+        ["POST", `/api/${resource}`],
+        ["GET", `/api/${resource}/${id}`],
+        ["PATCH", `/api/${resource}/${id}`],
+      ],
+    ),
     ...["post", "cancel", "reverse"].map((action): [string, string] => ["POST", `/api/documents/${id}/${action}`]),
   ];
   const supplied = randomUUID();
-  const ids = await Promise.all(routes.map(async ([method, path]) => {
-    const response = await request.fetch(`${path}?token=query-secret`, {
-      method, headers: { "x-request-id": supplied, authorization: "Bearer credential-secret", origin },
-    });
-    expect(response.status(), `${method} ${path}`).toBe(401);
-    expect(await response.json()).toEqual({ error: "UNAUTHENTICATED" });
-    return correlation(response, supplied);
-  }));
+  const ids = await Promise.all(
+    routes.map(async ([method, path]) => {
+      const response = await request.fetch(`${path}?token=query-secret`, {
+        method,
+        headers: { "x-request-id": supplied, authorization: "Bearer credential-secret", origin },
+      });
+      expect(response.status(), `${method} ${path}`).toBe(401);
+      expect(await response.json()).toEqual({ error: "UNAUTHENTICATED" });
+      return correlation(response, supplied);
+    }),
+  );
   expect(new Set(ids).size).toBe(routes.length);
 });
 
-test("success and authenticated validation failures retain unique correlation and safe error bodies", async ({ request }) => {
+test("success and authenticated validation failures retain unique correlation and safe error bodies", async ({
+  request,
+}) => {
   test.setTimeout(60_000);
   if (!process.env.DEMO_PASSWORD) throw new Error("DEMO_PASSWORD is required.");
   for (let attempt = 0; attempt < 3; attempt++) {
     const login = await request.post("/api/auth/sign-in/email", {
-      headers: { origin }, data: { email: "admin.a@example.test", password: process.env.DEMO_PASSWORD },
+      headers: { origin },
+      data: { email: "admin.a@example.test", password: process.env.DEMO_PASSWORD },
     });
-    if (login.status() !== 429 || attempt === 2) { expect(login.status()).toBe(200); break; }
+    if (login.status() !== 429 || attempt === 2) {
+      expect(login.status()).toBe(200);
+      break;
+    }
     const retry = Number(login.headers()["retry-after"] ?? 10);
-    await new Promise(resolve => setTimeout(resolve, (Number.isFinite(retry) ? Math.min(10, Math.max(1, retry)) : 10) * 1000 + 250));
+    await new Promise((resolve) =>
+      setTimeout(resolve, (Number.isFinite(retry) ? Math.min(10, Math.max(1, retry)) : 10) * 1000 + 250),
+    );
   }
   const supplied = randomUUID();
   const success = await request.get("/api/items", { headers: { "x-request-id": supplied } });

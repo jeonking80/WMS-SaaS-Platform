@@ -1,20 +1,22 @@
 import type { PoolClient } from "pg";
 import { getPool } from "./pool";
-import { requestActor,requestWarehouse } from "../request-log";
-import {transactionApplicationName} from '../../../scripts/v2-lock-scope.mjs';
-import {beginTiming,observeTimingPool,timeAsync} from '../timing-diagnostics';
+import { requestActor, requestWarehouse } from "../request-log";
+import { transactionApplicationName } from "../../../scripts/v2-lock-scope.mjs";
+import { beginTiming, observeTimingPool, timeAsync } from "../timing-diagnostics";
 
 /** Only pass the tenant resolved from the authenticated server-side membership. */
-export async function withTenant<T>(
-  tenantId: string,
-  operation: (client: PoolClient) => Promise<T>,
-): Promise<T> {
+export async function withTenant<T>(tenantId: string, operation: (client: PoolClient) => Promise<T>): Promise<T> {
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tenantId)) {
     throw new Error("Invalid tenant identifier.");
   }
-  const pool=getPool();observeTimingPool('business',pool);
-  const client = await timeAsync('db.pool_acquire',()=>{const pending=pool.connect();observeTimingPool('business',pool);return pending;});
-  const endHeld=beginTiming('db.connection_held');
+  const pool = getPool();
+  observeTimingPool("business", pool);
+  const client = await timeAsync("db.pool_acquire", () => {
+    const pending = pool.connect();
+    observeTimingPool("business", pool);
+    return pending;
+  });
+  const endHeld = beginTiming("db.connection_held");
   let discard = false;
   try {
     // BEGIN and the whole RLS context go in one simple-protocol round trip: every protected request
@@ -33,22 +35,27 @@ export async function withTenant<T>(
     const context = settings
       .map(([name, value]) => `set_config(${client.escapeLiteral(name)},${client.escapeLiteral(value)},true)`)
       .join(",");
-    const endContext=beginTiming('db.context');
-    try{
-    await timeAsync('db.begin',()=>client.query(`BEGIN;SELECT ${context}`));
-    endContext();}catch(error){endContext(true);throw error;}
-    const result = await timeAsync('db.operation',()=>operation(client));
-    await timeAsync('db.commit',()=>client.query("COMMIT"));
+    const endContext = beginTiming("db.context");
+    try {
+      await timeAsync("db.begin", () => client.query(`BEGIN;SELECT ${context}`));
+      endContext();
+    } catch (error) {
+      endContext(true);
+      throw error;
+    }
+    const result = await timeAsync("db.operation", () => operation(client));
+    await timeAsync("db.commit", () => client.query("COMMIT"));
     return result;
   } catch (error) {
     try {
-      await timeAsync('db.rollback',()=>client.query("ROLLBACK"));
+      await timeAsync("db.rollback", () => client.query("ROLLBACK"));
     } catch {
       discard = true;
     }
     throw error;
   } finally {
     client.release(discard);
-    endHeld();observeTimingPool('business',pool);
+    endHeld();
+    observeTimingPool("business", pool);
   }
 }

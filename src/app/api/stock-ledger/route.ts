@@ -8,7 +8,9 @@ async function handleGET(request: Request) {
   try {
     const identity = await requireIdentity(request.headers);
     return json(await pagedLedger(identity.tenant.id, parseQuery(new URL(request.url).searchParams)));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const GET = withRequestLog("stock_ledger.list", handleGET);

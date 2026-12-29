@@ -12,7 +12,9 @@ async function handleGET(request: Request) {
     const history = params.get("view") === "history";
     if (!history) requireRole(identity, ["admin", "worker"]);
     return json(await pagedDocuments(identity.tenant.id, parseQuery(params), history));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 async function handlePOST(request: Request) {
   try {
@@ -23,7 +25,9 @@ async function handlePOST(request: Request) {
     const document = await createDocument(identity.tenant.id, input);
     recordRequestDocument(document.id);
     return json({ document }, 201);
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const GET = withRequestLog("documents.list", handleGET);

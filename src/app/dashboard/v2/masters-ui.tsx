@@ -6,7 +6,6 @@ import {
   downloadCsv,
   Field,
   FilePicker,
-  label,
   message,
   nameOf,
   Note,

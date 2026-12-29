@@ -15,11 +15,13 @@ async function handlePOST(request: Request, context: { params: Promise<{ id: str
     requireMutationOrigin(request);
     const key = idempotencyKey(request.headers.get("idempotency-key"));
     const body = await readBody(request);
-    if (Object.keys(body).some(field => field !== "version")) {
+    if (Object.keys(body).some((field) => field !== "version")) {
       throw new DomainError(400, "INVALID_INPUT");
     }
     return json(await reverseDocument(identity, (await context.params).id, documentVersion(body.version), key));
-  } catch (error) { return apiError(error); }
+  } catch (error) {
+    return apiError(error);
+  }
 }
 
 export const POST = withRequestLog("documents.reverse", handlePOST, true);
